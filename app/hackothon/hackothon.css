@@ -1,0 +1,239 @@
+.site-hero .hackathon-title {
+  font-size: clamp(3.25rem, 7.6vw, 7rem);
+}
+
+.hackathon-clock {
+  --clock-led: #70c2ff;
+  min-width: 0;
+  padding: clamp(0.625rem, 1.45vw, 1.25rem);
+  border: 1px solid #455266;
+  border-bottom-color: #273549;
+  border-radius: 1rem;
+  background: linear-gradient(155deg, #303945, #141b25 37%, #0c131e 69%, #182536);
+  box-shadow:
+    inset 0 1px 0 rgb(189 215 244 / 0.19),
+    inset 0 -2px 0 rgb(2 5 9 / 0.6),
+    0 1.25rem 2rem -1rem rgb(0 0 0 / 0.8),
+    0 1.25rem 2.8rem -1.375rem rgb(41 143 255 / 0.52);
+}
+
+.hackathon-clock-screen {
+  display: grid;
+  gap: clamp(1rem, 2.6vw, 2rem);
+  padding: clamp(1.125rem, 3vw, 2.5rem) clamp(0.75rem, 3.2vw, 2.5rem);
+  border: 1px solid #010307;
+  border-radius: 0.625rem;
+  background:
+    linear-gradient(158deg, rgb(160 190 226 / 0.09), transparent 39%),
+    radial-gradient(ellipse at 50% 66%, rgb(24 90 160 / 0.22), transparent 70%),
+    #020407;
+  box-shadow: 0 1px 0 rgb(155 190 232 / 0.23), inset 0 0 1rem rgb(0 0 0 / 0.75);
+}
+
+.hackathon-clock-screen h2 {
+  color: #a5bfd8;
+  text-align: center;
+}
+
+.hackathon-countdown-units {
+  --clock-unit-gap: clamp(0.75rem, 3.6vw, 1.625rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--clock-unit-gap);
+}
+
+.hackathon-countdown-units > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: clamp(0.5rem, 1.4vw, 1rem);
+}
+
+.hackathon-countdown-units dd { position: relative; }
+
+.hackathon-countdown-units > div + div dd::before,
+.hackathon-countdown-units > div + div dd::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--clock-unit-gap) / -2);
+  width: clamp(0.2rem, 0.5vw, 0.375rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  background: var(--clock-led);
+  box-shadow: 0 0 0.55rem rgb(42 152 255 / 0.65);
+}
+
+.hackathon-countdown-units dd::before { top: 33%; }
+.hackathon-countdown-units dd::after { top: 67%; }
+
+.hackathon-countdown-units dt {
+  color: #a5bfd8;
+  font-family: var(--site-mono);
+  font-size: clamp(0.6875rem, 1.3vw, 0.8125rem);
+  text-align: center;
+}
+
+.clock-digits {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.1875rem, 0.65vw, 0.5rem);
+}
+
+.clock-digit {
+  position: relative;
+  flex: 0 1 2.75rem;
+  min-width: 0;
+  aspect-ratio: 3 / 5;
+}
+
+.clock-segment { position: absolute; }
+
+.clock-segment::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #121c28;
+  clip-path: var(--segment-shape);
+}
+
+.clock-segment[data-lit] {
+  filter: drop-shadow(0 0 0.15rem rgb(52 159 255 / 0.58)) drop-shadow(0 0 0.55rem rgb(29 123 248 / 0.36));
+}
+
+.clock-segment[data-lit]::before { background: linear-gradient(#84cbff, #439ef8); }
+
+.clock-segment:is([data-segment='a'], [data-segment='d'], [data-segment='g']) {
+  inset-inline: 14%;
+  height: 8%;
+  --segment-shape: polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%);
+}
+
+.clock-segment[data-segment='a'] { top: 0; }
+.clock-segment[data-segment='g'] { top: 46%; }
+.clock-segment[data-segment='d'] { bottom: 0; }
+
+.clock-segment:is([data-segment='b'], [data-segment='c'], [data-segment='e'], [data-segment='f']) {
+  width: 13%;
+  height: 41%;
+  --segment-shape: polygon(50% 0, 100% 10%, 100% 90%, 50% 100%, 0 90%, 0 10%);
+}
+
+.clock-segment:is([data-segment='b'], [data-segment='f']) { top: 5%; }
+.clock-segment:is([data-segment='c'], [data-segment='e']) { bottom: 5%; }
+.clock-segment:is([data-segment='b'], [data-segment='c']) { right: 0; }
+.clock-segment:is([data-segment='e'], [data-segment='f']) { left: 0; }
+
+.hackathon-clock .hero-caption { padding: 0.75rem 0.25rem 0.125rem; }
+.hackathon-clock .hero-caption > span:last-child { color: var(--site-muted); }
+
+@media (forced-colors: active) {
+  .clock-segment[data-lit] { filter: none; }
+  .clock-segment::before { background: transparent; forced-color-adjust: none; }
+  .clock-segment[data-lit]::before,
+  .hackathon-countdown-units > div + div dd::before,
+  .hackathon-countdown-units > div + div dd::after { background: CanvasText; forced-color-adjust: none; }
+}
+
+.division-grid.hackathon-support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.event-feature.hackathon-venue {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+}
+
+.hackathon-map {
+  position: relative;
+  display: block;
+  background: var(--site-surface);
+}
+
+.site-main .hackathon-map:focus-visible { outline-offset: -4px; }
+
+.hackathon-map img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.72;
+  object-fit: cover;
+}
+
+.hackathon-map-pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--site-surface);
+  border-radius: 50%;
+  background: var(--site-action);
+  box-shadow: 0 0 0 0.375rem rgb(158 217 246 / 0.23);
+  color: var(--site-action-text);
+}
+
+.hackathon-map:hover .hackathon-map-pin { background: var(--site-action-hover); }
+.hackathon-map-pin svg { width: 1.375rem; height: 1.375rem; stroke-width: 1.75; }
+.hackathon-map-credit { color: var(--site-secondary); text-decoration: underline; text-underline-offset: 0.2em; }
+.hackathon-map-credit:hover { color: var(--site-accent); }
+
+.hackathon-kickoff-intro > div { max-width: 52ch; color: var(--site-secondary); }
+.hackathon-kickoff-intro p + p { margin-top: 0.5rem; }
+
+.hackathon-archive {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.hackathon-archive figure { display: flex; flex-direction: column; }
+.hackathon-archive > figure:first-child { grid-row: span 2; }
+.hackathon-archive .hero-photo { flex: 1; }
+.hackathon-archive .hero-photo img { height: 100%; aspect-ratio: 16 / 9; object-position: center; }
+.hackathon-archive > figure:not(:first-child) .hero-photo::before,
+.hackathon-archive > figure:not(:first-child) .hero-photo::after { display: none; }
+
+.hackathon-faq {
+  border: 1px solid var(--site-line);
+  border-radius: 0.75rem;
+  background: var(--site-surface);
+}
+
+.hackathon-faq details + details { border-top: 1px solid var(--site-line); }
+
+.hackathon-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3.75rem;
+  gap: 1rem;
+  padding: 0.875rem clamp(1.125rem, 3vw, 2rem);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.hackathon-faq summary::-webkit-details-marker { display: none; }
+.hackathon-faq summary:hover { color: var(--site-accent); }
+.hackathon-faq summary svg { flex: none; width: 1.125rem; height: 1.125rem; color: var(--site-accent); }
+.hackathon-faq details[open] summary svg { transform: rotate(45deg); }
+
+.hackathon-faq p {
+  max-width: 68ch;
+  padding: 0 clamp(1.125rem, 3vw, 2rem) 1.125rem;
+  color: var(--site-secondary);
+}
+
+@media (max-width: 46rem) {
+  .site-hero .hackathon-title { font-size: clamp(2.75rem, 10.5vw, 5.25rem); }
+  .division-grid.hackathon-support, .event-feature.hackathon-venue { grid-template-columns: minmax(0, 1fr); }
+  .hackathon-archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hackathon-archive > figure:first-child { grid-area: auto / span 2; }
+}
+
+@media (max-width: 34rem) {
+  .hackathon-stats dd { font-size: clamp(0.9375rem, 4vw, 1.125rem); }
+  .hackathon-map img { aspect-ratio: 1.28; }
+  .hackathon-archive { gap: 0.625rem; }
+  .hackathon-archive .hero-caption { padding-inline: 0.75rem; }
+}

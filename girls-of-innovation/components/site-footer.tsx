@@ -11,6 +11,9 @@ export function SiteFooter() {
         <a className="text-link" href={contact.mainSite} target="_blank" rel="noopener noreferrer">
           An EAL Robotik initiative <ArrowUpRight aria-hidden="true" />
         </a>
+        <a className="text-link" href="https://github.com/yamanist0" target="_blank" rel="noopener noreferrer" aria-label="Yamanist0 on GitHub">
+          @Yamanist0 <ArrowUpRight aria-hidden="true" />
+        </a>
       </div>
     </footer>
   )
