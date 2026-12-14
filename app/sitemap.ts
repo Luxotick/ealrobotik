@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { hackathonPaths } from '@/lib/hackathon-locale'
 
 export const dynamic = 'force-static'
 
@@ -10,8 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1
     },
-    {
-      url: 'https://ealrobotik.com/hackothon'
-    }
+    ...Object.values(hackathonPaths).map(path => ({ url: `https://ealrobotik.com${path}` }))
   ]
 }

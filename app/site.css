@@ -82,6 +82,28 @@
 .header-nav [aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--site-accent); }
 .header-actions { gap: 0.5rem; }
 
+.header-languages {
+  display: flex;
+  flex: none;
+  border: 1px solid var(--site-line);
+  border-radius: 0.5rem;
+  background: var(--site-surface);
+}
+
+.header-languages a {
+  display: grid;
+  min-width: 2.625rem;
+  min-height: 2.625rem;
+  place-items: center;
+  border-radius: 0.4375rem;
+  color: var(--site-secondary);
+  font: 600 0.8125rem/1 var(--site-mono);
+}
+
+.header-languages a:hover { background: var(--site-raised); color: var(--site-ink); }
+.header-languages a[aria-current] { background: var(--site-action); color: var(--site-action-text); }
+.header-languages a:focus-visible { outline-offset: -3px; }
+
 .site-button, .site-icon-button {
   width: fit-content;
   min-height: 3rem;
@@ -372,9 +394,9 @@
 }
 
 @media (max-width: 24rem) {
-  .header-home, .header-home .header-actions { gap: 0.375rem; }
-  .header-home .site-brand { gap: 0.375rem; font-size: 0.875rem; }
-  .header-home .site-brand img { width: 2rem; height: 2rem; }
+  .header-home, .header-home .header-actions, .header-event, .header-event .header-actions { gap: 0.375rem; }
+  :is(.header-home, .header-event) .site-brand { gap: 0.375rem; font-size: 0.875rem; }
+  :is(.header-home, .header-event) .site-brand img { width: 2rem; height: 2rem; }
   .header-hackathon { padding-inline: 0.5rem; font-size: 0.8125rem; }
   .header-hackathon svg { display: none; }
 }

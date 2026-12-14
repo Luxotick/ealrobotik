@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import type { HackathonLocale } from '@/lib/hackathon-locale'
 
 const units = [
-  { label: 'Gün', seconds: 86400 },
-  { label: 'Saat', seconds: 3600, limit: 24 },
-  { label: 'Dakika', seconds: 60, limit: 60 },
-  { label: 'Saniye', seconds: 1, limit: 60 },
+  { labels: { tr: 'Gün', en: 'Days' }, seconds: 86400 },
+  { labels: { tr: 'Saat', en: 'Hours' }, seconds: 3600, limit: 24 },
+  { labels: { tr: 'Dakika', en: 'Minutes' }, seconds: 60, limit: 60 },
+  { labels: { tr: 'Saniye', en: 'Seconds' }, seconds: 1, limit: 60 },
 ]
 
 // The segments run clockwise from a (top) to f (upper left), with g in the middle.
@@ -44,7 +45,7 @@ function SevenSegmentDisplay({ value }: { value: string }) {
   )
 }
 
-export function Countdown({ target }: { target: number }) {
+export function Countdown({ target, locale }: { target: number; locale: HackathonLocale }) {
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null)
 
   useEffect(() => {
@@ -63,14 +64,14 @@ export function Countdown({ target }: { target: number }) {
   return (
     <div role="timer" aria-labelledby="countdown-title" aria-live="off">
       <dl className="hackathon-countdown-units">
-        {units.map(({ label, seconds, limit }) => {
+        {units.map(({ labels, seconds, limit }) => {
           const totalInUnit = Math.floor((secondsLeft ?? 0) / seconds)
           const value = limit ? totalInUnit % limit : totalInUnit
           const digits = secondsLeft === null ? '––' : String(value).padStart(2, '0')
 
           return (
-            <div key={label}>
-              <dt>{label}</dt>
+            <div key={seconds}>
+              <dt>{labels[locale]}</dt>
               <dd>
                 <span className="sr-only">{secondsLeft === null ? '–' : digits}</span>
                 <SevenSegmentDisplay value={digits} />

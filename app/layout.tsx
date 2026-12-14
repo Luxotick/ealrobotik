@@ -3,7 +3,7 @@ import './site.css'
 import type { Metadata, Viewport } from 'next'
 import { ReactNode } from 'react'
 import { SiteBackground } from '@/components/site-background'
-import { SiteHeader } from '@/components/site-header'
+import { SiteHeader, SiteSkipLink } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
 export const metadata: Metadata = {
@@ -89,7 +89,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
         <SiteBackground />
-        <a className="site-skip-link" href="#icerik">İçeriğe geç</a>
+        <SiteSkipLink />
         <SiteHeader />
         <main id="icerik" className="site-shell site-main" tabIndex={-1}>{children}</main>
         <SiteFooter />
