@@ -13,6 +13,11 @@ const longitude = '30.497133142747433'
 const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${latitude}%2C${longitude}`
 const openStreetMapUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`
 
+const fulminarePlans = [
+  { key: 'lumen', name: 'Lumen', monthlyPrice: 8 },
+  { key: 'maximus', name: 'Maximus', monthlyPrice: 48 },
+] as const
+
 const kickoffPhotos = [
   {
     src: '/hackothon/kickoff-sahne.webp',
@@ -110,18 +115,34 @@ export function HackathonPage({ locale }: { locale: HackathonLocale }) {
         </div>
       </section>
 
-      <section id="destek-ve-oduller" className="site-section" aria-labelledby="support-title">
+      <section id="destek-ve-oduller" className="site-section" aria-labelledby="sponsors-title">
         <header className="section-intro">
-          <h2 id="support-title">{copy.support.title}</h2>
-          <p>{copy.support.intro}</p>
+          <h2 id="sponsors-title">{copy.sponsors.title}</h2>
+          <p>{copy.sponsors.thanks}</p>
         </header>
-        <div className="division-grid hackathon-support">
-          {copy.support.items.map(({ title, text }) => (
-            <div key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </div>
-          ))}
+        <div className="hackathon-sponsor">
+          <a className="hackathon-sponsor-link" href="https://fulmina.re/" target="_blank" rel="noopener noreferrer" aria-label={copy.sponsors.website}>
+            <img src="/hackothon/fulminare-logo-dark.svg" width={539} height={112} alt="Fulminare" />
+          </a>
+          <ul className="hackathon-sponsor-offers">
+            {fulminarePlans.map(({ key, name, monthlyPrice }) => {
+              const offer = copy.sponsors.offers[key]
+
+              return (
+                <li key={key}>
+                  <div>
+                    <p className="hackathon-sponsor-recipient">{offer.recipient}</p>
+                    <h3>{name}</h3>
+                    {'delivery' in offer && <p className="hackathon-sponsor-delivery">{offer.delivery}</p>}
+                  </div>
+                  <div className="hackathon-sponsor-terms">
+                    <strong>{offer.duration}</strong>
+                    <span>{copy.sponsors.priceLabel} <span className="hackathon-sponsor-price">${monthlyPrice}{copy.sponsors.billingPeriod}</span></span>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </section>
 

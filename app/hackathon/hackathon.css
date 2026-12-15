@@ -134,7 +134,63 @@
   .hackathon-countdown-units > div + div dd::after { background: CanvasText; forced-color-adjust: none; }
 }
 
-.division-grid.hackathon-support { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hackathon-sponsor {
+  --sponsor-pad: clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  border: 1px solid var(--site-line);
+  border-radius: 0.75rem;
+  background: var(--site-surface);
+}
+
+.hackathon-sponsor-link {
+  display: grid;
+  place-items: center;
+  padding: clamp(0.875rem, 1.8vw, 1.75rem);
+  border-radius: 0.6875rem 0 0 0.6875rem;
+  background: #f5f2ea;
+}
+
+.hackathon-sponsor-link img {
+  width: 100%;
+  height: auto;
+}
+
+.site-main .hackathon-sponsor-link:focus-visible {
+  outline-color: #294967;
+  outline-offset: -4px;
+}
+
+.hackathon-sponsor-offers { border-left: 1px solid var(--site-line); }
+
+.hackathon-sponsor-offers li {
+  --offer-accent: var(--site-accent);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 2.6vw, 1.875rem) var(--sponsor-pad);
+}
+
+.hackathon-sponsor-offers li + li {
+  --offer-accent: #f0d9a7;
+  border-top: 1px dashed var(--site-line);
+}
+
+.hackathon-sponsor-recipient { color: var(--offer-accent); font-size: 0.875rem; }
+
+.site-section .hackathon-sponsor-offers h3 {
+  margin: 0.375rem 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.hackathon-sponsor-delivery { color: var(--site-secondary); font-size: 0.875rem; }
+.hackathon-sponsor-terms { display: grid; gap: 0.25rem; text-align: right; }
+.hackathon-sponsor-terms strong { color: var(--offer-accent); font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.hackathon-sponsor-terms > span { color: var(--site-secondary); font-size: 0.8125rem; }
+.hackathon-sponsor-price { white-space: nowrap; }
 
 .event-feature.hackathon-venue {
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
@@ -226,7 +282,9 @@
 
 @media (max-width: 46rem) {
   .site-hero .hackathon-title { font-size: clamp(2.75rem, 10.5vw, 5.25rem); }
-  .division-grid.hackathon-support, .event-feature.hackathon-venue { grid-template-columns: minmax(0, 1fr); }
+  .hackathon-sponsor, .event-feature.hackathon-venue { grid-template-columns: minmax(0, 1fr); }
+  .hackathon-sponsor-link { border-radius: 0.6875rem 0.6875rem 0 0; }
+  .hackathon-sponsor-offers { border-left: 0; border-top: 1px solid var(--site-line); }
   .hackathon-archive { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hackathon-archive > figure:first-child { grid-area: auto / span 2; }
 }

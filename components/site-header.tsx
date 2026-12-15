@@ -21,7 +21,7 @@ const homeNav = [
 const hackathonNav = [
   { href: '#etkinlik', label: 'Etkinlik', english: 'Event' },
   { href: '#program', label: 'Program', english: 'Schedule' },
-  { href: '#destek-ve-oduller', label: 'Destek ve ödüller', english: 'Support and prizes' },
+  { href: '#destek-ve-oduller', label: 'Sponsorlar ve ödüller', english: 'Sponsors and prizes' },
   { href: '#konum', label: 'Konum', english: 'Location' },
   { href: '#kickoff', label: 'Kickoff', english: 'Kickoff' },
   { href: '#sss', label: 'SSS', english: 'FAQ' },

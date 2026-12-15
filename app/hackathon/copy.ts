@@ -21,13 +21,23 @@ export const hackathonCopy = {
         { title: 'Oyununu sun', text: 'Demoda oyunun nasıl oynandığını ve yapay zekâyı nerede kullandığını anlat.' },
       ],
     },
-    support: {
-      title: 'Destek ve ödüller',
-      intro: 'Kullanılacak araçları ve ödüllerin kapsamını netleştikçe duyuracağız.',
-      items: [
-        { title: 'Yapay zekâ araçlarına erişim', text: 'Etkinlik boyunca ihtiyaç duyacağınız yapay zekâ araçlarına sponsor desteğiyle erişim sağlamayı planlıyoruz.' },
-        { title: 'İlk üçe abonelik', text: 'İlk üçe giren takımlara yapay zekâ aboneliği vermeyi planlıyoruz.' },
-      ],
+    sponsors: {
+      title: 'Sponsorlar ve ödüller',
+      thanks: 'Öğrencilerin oyun fikirlerini hayata geçirmesine destek olan Fulminare’ye teşekkür ederiz.',
+      website: 'Fulminare’nin web sitesine git',
+      priceLabel: 'Normal fiyat',
+      billingPeriod: '/ay',
+      offers: {
+        lumen: {
+          recipient: 'Her katılımcıya',
+          duration: '1 ay ücretsiz',
+          delivery: 'Yarışma günü verilecek.',
+        },
+        maximus: {
+          recipient: 'İlk üç takımın her yarışmacısına',
+          duration: '3 ay ücretsiz',
+        },
+      },
     },
     venue: {
       title: 'Konum',
@@ -81,13 +91,23 @@ export const hackathonCopy = {
         { title: 'Demo your game', text: 'Show how to play your game and explain where you used AI.' },
       ],
     },
-    support: {
-      title: 'Support and prizes',
-      intro: 'We’ll announce the tools and prize details as they’re confirmed.',
-      items: [
-        { title: 'Access to AI tools', text: 'We plan to work with sponsors to provide access to the AI tools you’ll need during the event.' },
-        { title: 'Subscriptions for the top three', text: 'We plan to award AI subscriptions to the top three teams.' },
-      ],
+    sponsors: {
+      title: 'Sponsors and prizes',
+      thanks: 'Thank you to Fulminare for helping students bring their game ideas to life.',
+      website: 'Visit Fulminare’s website',
+      priceLabel: 'Regular price',
+      billingPeriod: '/month',
+      offers: {
+        lumen: {
+          recipient: 'For every participant',
+          duration: '1 month free',
+          delivery: 'Provided on hackathon day.',
+        },
+        maximus: {
+          recipient: 'For every member of the top three teams',
+          duration: '3 months free',
+        },
+      },
     },
     venue: {
       title: 'Location',
