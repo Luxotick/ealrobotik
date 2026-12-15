@@ -5,6 +5,7 @@ import { ReactNode } from 'react'
 import { SiteBackground } from '@/components/site-background'
 import { SiteHeader, SiteSkipLink } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { SiteLocaleProvider } from '@/components/site-locale'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ealrobotik.com'),
@@ -89,10 +90,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           }}
         />
         <SiteBackground />
-        <SiteSkipLink />
-        <SiteHeader />
-        <main id="icerik" className="site-shell site-main" tabIndex={-1}>{children}</main>
-        <SiteFooter />
+        <SiteLocaleProvider>
+          <SiteSkipLink />
+          <SiteHeader />
+          <main id="icerik" className="site-shell site-main" tabIndex={-1}>{children}</main>
+          <SiteFooter />
+        </SiteLocaleProvider>
       </body>
     </html>
   )

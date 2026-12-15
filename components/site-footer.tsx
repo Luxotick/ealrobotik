@@ -1,13 +1,12 @@
 'use client'
 
 import { ArrowUpRight } from 'lucide-react'
-import { usePathname } from 'next/navigation'
-import { hackathonLocaleForPath } from '@/lib/hackathon-locale'
+import { useSiteLocale } from '@/components/site-locale'
 
 const YEAR = 2026
 
 export function SiteFooter() {
-  const locale = hackathonLocaleForPath(usePathname()) ?? 'tr'
+  const { locale } = useSiteLocale()
   const isEnglish = locale === 'en'
 
   return (

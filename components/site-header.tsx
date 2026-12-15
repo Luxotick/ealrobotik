@@ -5,17 +5,18 @@ import { usePathname } from 'next/navigation'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { hackathonLocaleForPath, hackathonPaths } from '@/lib/hackathon-locale'
+import { useSiteLocale } from '@/components/site-locale'
 
 const homeNav = [
-  { href: '#hero', label: 'Ana sayfa' },
-  { href: '#hakkinda', label: 'Hakkında' },
-  { href: '#performans', label: 'Yarışmalar' },
-  { href: '#projeler', label: 'Projeler' },
-  { href: '#ekosistem', label: 'Destek' },
-  { href: '#kaynaklar', label: 'Kaynaklar' },
-  { href: '#egitimler', label: 'Eğitimler' },
-  { href: '#sosyal', label: 'Sosyal sorumluluk' },
-  { href: '#iletisim', label: 'İletişim' },
+  { href: '#hero', label: 'Ana sayfa', english: 'Home' },
+  { href: '#hakkinda', label: 'Hakkında', english: 'About' },
+  { href: '#performans', label: 'Yarışmalar', english: 'Competitions' },
+  { href: '#projeler', label: 'Projeler', english: 'Projects' },
+  { href: '#ekosistem', label: 'Destek', english: 'Support' },
+  { href: '#kaynaklar', label: 'Kaynaklar', english: 'Resources' },
+  { href: '#egitimler', label: 'Eğitimler', english: 'Training' },
+  { href: '#sosyal', label: 'Sosyal sorumluluk', english: 'Community' },
+  { href: '#iletisim', label: 'İletişim', english: 'Contact' },
 ] as const
 
 const hackathonNav = [
@@ -27,10 +28,13 @@ const hackathonNav = [
   { href: '#sss', label: 'SSS', english: 'FAQ' },
   { href: '#iletisim', label: 'İletişim', english: 'Contact' },
 ] as const
-const englishHackathonNav = hackathonNav.map(({ href, english }) => ({ href, label: english }))
+const languages = [
+  { locale: 'tr', name: 'Türkçe' },
+  { locale: 'en', name: 'English' },
+] as const
 
 export function SiteSkipLink() {
-  const locale = hackathonLocaleForPath(usePathname()) ?? 'tr'
+  const { locale } = useSiteLocale()
 
   return <a className="site-skip-link" href="#icerik" lang={locale}>{locale === 'en' ? 'Skip to content' : 'İçeriğe geç'}</a>
 }
@@ -38,19 +42,15 @@ export function SiteSkipLink() {
 export function SiteHeader() {
   const pathname = usePathname()
   const isHome = pathname === '/'
-  const locale = hackathonLocaleForPath(pathname)
-  const isHackathon = Boolean(locale)
+  const { locale, setHomeLocale } = useSiteLocale()
+  const isHackathon = Boolean(hackathonLocaleForPath(pathname))
   const isEnglish = locale === 'en'
-  const nav = isEnglish ? englishHackathonNav : isHackathon ? hackathonNav : homeNav
+  const nav = isHackathon ? hackathonNav : homeNav
   const hasLocalSections = isHome || isHackathon
   const desktopNav = isHome ? nav.slice(1) : nav.slice(isHackathon ? 0 : 1, -1)
   const [active, setActive] = useState('#hero')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    document.documentElement.lang = locale ?? 'tr'
-  }, [locale])
 
   useEffect(() => {
     if (!hasLocalSections) return
@@ -88,7 +88,7 @@ export function SiteHeader() {
         <nav className="header-nav" aria-label={isEnglish ? 'Main navigation' : 'Ana menü'}>
           {desktopNav.map(item => (
             <Link key={item.href} href={hrefFor(item.href)} aria-current={isCurrent(item.href)}>
-              {item.label}
+              {isEnglish ? item.english : item.label}
             </Link>
           ))}
         </nav>
@@ -102,6 +102,15 @@ export function SiteHeader() {
             <Link href={hrefFor('#iletisim')} className="site-button site-button-secondary header-contact" aria-current={isCurrent('#iletisim')}>
               {isEnglish ? 'Contact' : 'İletişim'} <ArrowUpRight aria-hidden="true" />
             </Link>
+          )}
+          {isHome && (
+            <div className="header-languages" role="group" aria-label={isEnglish ? 'Page language' : 'Sayfa dili'}>
+              {languages.map(({ locale: language, name }) => (
+                <button key={language} type="button" lang={language} aria-label={name} title={name} aria-pressed={locale === language} onClick={() => setHomeLocale(language)}>
+                  {language.toUpperCase()}
+                </button>
+              ))}
+            </div>
           )}
           {isHackathon && (
             <nav className="header-languages" aria-label={isEnglish ? 'Page language' : 'Sayfa dili'}>
@@ -128,7 +137,7 @@ export function SiteHeader() {
           {nav.map(item => (
             <li key={item.href}>
               <Link href={hrefFor(item.href)} onClick={closeMenu} aria-current={isCurrent(item.href)}>
-                {item.label}
+                {isEnglish ? item.english : item.label}
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             </li>

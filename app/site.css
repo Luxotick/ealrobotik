@@ -90,7 +90,7 @@
   background: var(--site-surface);
 }
 
-.header-languages a {
+.header-languages :is(a, button) {
   display: grid;
   min-width: 2.625rem;
   min-height: 2.625rem;
@@ -100,9 +100,9 @@
   font: 600 0.8125rem/1 var(--site-mono);
 }
 
-.header-languages a:hover { background: var(--site-raised); color: var(--site-ink); }
-.header-languages a[aria-current] { background: var(--site-action); color: var(--site-action-text); }
-.header-languages a:focus-visible { outline-offset: -3px; }
+.header-languages :is(a, button):hover { background: var(--site-raised); color: var(--site-ink); }
+.header-languages :is([aria-current], [aria-pressed='true']) { background: var(--site-action); color: var(--site-action-text); }
+.header-languages :is(a, button):focus-visible { outline-offset: -3px; }
 
 .site-button, .site-icon-button {
   width: fit-content;
@@ -350,6 +350,8 @@
 
 @media (min-width: 70rem) {
   .header-nav, .header-contact { display: flex; }
+  .header-home { gap: 1rem; }
+  .header-home .header-nav { gap: clamp(0.625rem, 1.25vw, 1.25rem); }
   .header-menu-toggle, .mobile-nav { display: none; }
 }
 
@@ -391,14 +393,21 @@
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .timeline-aside { grid-template-columns: minmax(0, 1fr); }
   .timeline-aside img { max-width: 16rem; }
+  .header-home, .header-home .header-actions { gap: 0.375rem; }
+  .header-home .site-brand { gap: 0.375rem; font-size: 0.875rem; }
+  .header-home .site-brand img { width: 2rem; height: 2rem; }
+  .header-hackathon { padding-inline: 0.5rem; font-size: 0.8125rem; }
+  .header-hackathon svg { display: none; }
+}
+
+@media (max-width: 25rem) {
+  .header-home .site-brand span { display: none; }
 }
 
 @media (max-width: 24rem) {
-  .header-home, .header-home .header-actions, .header-event, .header-event .header-actions { gap: 0.375rem; }
-  :is(.header-home, .header-event) .site-brand { gap: 0.375rem; font-size: 0.875rem; }
-  :is(.header-home, .header-event) .site-brand img { width: 2rem; height: 2rem; }
-  .header-hackathon { padding-inline: 0.5rem; font-size: 0.8125rem; }
-  .header-hackathon svg { display: none; }
+  .header-event, .header-event .header-actions { gap: 0.375rem; }
+  .header-event .site-brand { gap: 0.375rem; font-size: 0.875rem; }
+  .header-event .site-brand img { width: 2rem; height: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
